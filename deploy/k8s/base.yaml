@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: gridtrader}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: gridtrader-env, namespace: gridtrader}
+data:
+  GRIDTRADER_DATA: /data
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: gridtrader-data, namespace: gridtrader}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}

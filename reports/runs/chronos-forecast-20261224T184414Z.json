@@ -1,0 +1,21 @@
+{
+ "run_id": "chronos-forecast-20261224T184414Z",
+ "command": "python scripts/run_chronos.py forecast",
+ "config": {
+  "model": "amazon/chronos-3-small",
+  "fallback": "amazon/chronos-3-mini",
+  "context_hours": 2048,
+  "batch_size": 16,
+  "horizon_hours": 25,
+  "covariates": [],
+  "device": "cuda"
+ },
+ "seed": 0,
+ "git_commit": "f99a44b6b60f4c4b13710a98e7b0ea6d4584fb0c",
+ "time_utc": "2026-12-24T18:44:14.477188+00:00",
+ "output": "reports\\runs\\chronos-forecast-20261224T184414Z.json",
+ "results": {
+  "output": "data\\backtest\\raw_chronos.parquet",
+  "seconds": 18.562999999999988
+ }
+}

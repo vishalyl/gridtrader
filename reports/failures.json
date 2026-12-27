@@ -1,0 +1,6 @@
+[
+ {"title": "A ready-made model beat ours", "text": "Chronos-3 with weather and grid forecasts missed by £13.78 on the same test hours, our headline blend by £19.38. We ran it after the test had been seen, so the headline stays as it was chosen.", "run_id": "eval-extra-chronos-20261224T184908Z"},
+ {"title": "The blend was not our best model on the test", "text": "The Keras model alone missed by £18.57, the blend by £19.38. The blend was chosen on the validation months, before the test.", "run_id": "eval-test-20261224T101813Z"},
+ {"title": "A price jump in late October caught it out", "text": "On 26 to 31 October LightGBM guessed £49 too low on average. The blend missed by £45.66 there, copying the day before by £44.23.", "run_id": "diagnose-recent-20261224T101939Z"},
+ {"title": "India was not possible", "text": "The Indian exchange, the first idea, does not allow downloading its prices without permission. Great Britain publishes its prices under an open licence, so we used those.", "run_id": null}
+]

@@ -1,0 +1,2056 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "GridTrader",
+  "description": "GB N2EX day-ahead forecasts and a simulated battery.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta": {
+   "get": {
+    "summary": "Meta",
+    "operationId": "meta_api_meta_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Meta"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/terrain": {
+   "get": {
+    "summary": "Terrain",
+    "operationId": "terrain_api_terrain_get",
+    "parameters": [
+     {
+      "name": "end",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 120,
+       "minimum": 7,
+       "default": 60,
+       "title": "Days"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Terrain"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/day/{day}": {
+   "get": {
+    "summary": "One Day",
+    "operationId": "one_day_api_day__day__get",
+    "parameters": [
+     {
+      "name": "day",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Day"
+      }
+     },
+     {
+      "name": "model",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "lgbm",
+          "keras",
+          "chronos",
+          "chronos_cov",
+          "blend",
+          "naive_d1",
+          "naive_d7",
+          "naive_mix"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Model"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Day"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/plan": {
+   "post": {
+    "summary": "Make Plan",
+    "operationId": "make_plan_api_plan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatteryPlan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/live": {
+   "get": {
+    "summary": "Live",
+    "operationId": "live_api_live_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Live"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/results": {
+   "get": {
+    "summary": "Results",
+    "operationId": "results_api_results_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Results"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recent": {
+   "get": {
+    "summary": "Recent",
+    "operationId": "recent_api_recent_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Recent"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/drift": {
+   "get": {
+    "summary": "Drift",
+    "operationId": "drift_api_drift_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Drift"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/game/start": {
+   "post": {
+    "summary": "Game Start",
+    "operationId": "game_start_api_game_start_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/GameStartRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Request"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GameStart"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/game/{game_id}/play": {
+   "post": {
+    "summary": "Game Play",
+    "operationId": "game_play_api_game__game_id__play_post",
+    "parameters": [
+     {
+      "name": "game_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Game Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlayRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlayResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "BatteryConfig": {
+    "properties": {
+     "power_mw": {
+      "type": "number",
+      "title": "Power Mw"
+     },
+     "energy_mwh": {
+      "type": "number",
+      "title": "Energy Mwh"
+     },
+     "efficiency": {
+      "type": "number",
+      "title": "Efficiency"
+     },
+     "max_cycles": {
+      "type": "number",
+      "title": "Max Cycles"
+     },
+     "wear_gbp_per_mwh": {
+      "type": "number",
+      "title": "Wear Gbp Per Mwh"
+     }
+    },
+    "type": "object",
+    "required": [
+     "power_mw",
+     "energy_mwh",
+     "efficiency",
+     "max_cycles",
+     "wear_gbp_per_mwh"
+    ],
+    "title": "BatteryConfig"
+   },
+   "BatteryPlan": {
+    "properties": {
+     "charge_mw": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Charge Mw"
+     },
+     "discharge_mw": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Discharge Mw"
+     },
+     "soc_mwh": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Soc Mwh"
+     },
+     "profit_gbp": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profit Gbp"
+     },
+     "expected_profit_gbp": {
+      "type": "number",
+      "title": "Expected Profit Gbp"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charge_mw",
+     "discharge_mw",
+     "soc_mwh",
+     "profit_gbp",
+     "expected_profit_gbp"
+    ],
+    "title": "BatteryPlan"
+   },
+   "ByHour": {
+    "properties": {
+     "hour": {
+      "type": "integer",
+      "title": "Hour"
+     },
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     },
+     "mae": {
+      "type": "number",
+      "title": "Mae"
+     }
+    },
+    "type": "object",
+    "required": [
+     "hour",
+     "model",
+     "mae"
+    ],
+    "title": "ByHour"
+   },
+   "ChampionDecision": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "champion": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Champion"
+     },
+     "challenger": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Challenger"
+     },
+     "switched": {
+      "type": "boolean",
+      "title": "Switched"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "champion",
+     "challenger",
+     "switched",
+     "reason"
+    ],
+    "title": "ChampionDecision"
+   },
+   "Cumulative": {
+    "properties": {
+     "you": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "You"
+     },
+     "ai": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Ai"
+     },
+     "baseline": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Baseline"
+     },
+     "perfect": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Perfect"
+     }
+    },
+    "type": "object",
+    "required": [
+     "you",
+     "ai",
+     "baseline",
+     "perfect"
+    ],
+    "title": "Cumulative"
+   },
+   "Day": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "hours": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Hours"
+     },
+     "labels_uk": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Labels Uk"
+     },
+     "actual": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Actual"
+     },
+     "forecasts": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Quantiles"
+      },
+      "propertyNames": {
+       "enum": [
+        "lgbm",
+        "keras",
+        "chronos",
+        "chronos_cov",
+        "blend",
+        "naive_d1",
+        "naive_d7",
+        "naive_mix"
+       ]
+      },
+      "type": "object",
+      "title": "Forecasts"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/BatteryPlan"
+     },
+     "baseline_plan": {
+      "$ref": "#/components/schemas/BatteryPlan"
+     },
+     "perfect_plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BatteryPlan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "mae": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "propertyNames": {
+       "enum": [
+        "lgbm",
+        "keras",
+        "chronos",
+        "chronos_cov",
+        "blend",
+        "naive_d1",
+        "naive_d7",
+        "naive_mix"
+       ]
+      },
+      "type": "object",
+      "title": "Mae"
+     },
+     "asof": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Asof"
+     },
+     "gate_utc": {
+      "type": "string",
+      "title": "Gate Utc"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "hours",
+     "labels_uk",
+     "actual",
+     "forecasts",
+     "plan",
+     "baseline_plan",
+     "perfect_plan",
+     "mae",
+     "asof",
+     "gate_utc"
+    ],
+    "title": "Day"
+   },
+   "Drift": {
+    "properties": {
+     "generated_utc": {
+      "type": "string",
+      "title": "Generated Utc"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "warn",
+       "alarm"
+      ],
+      "title": "Status"
+     },
+     "features": {
+      "items": {
+       "$ref": "#/components/schemas/DriftFeature"
+      },
+      "type": "array",
+      "title": "Features"
+     },
+     "series": {
+      "items": {
+       "$ref": "#/components/schemas/DriftPoint"
+      },
+      "type": "array",
+      "title": "Series"
+     },
+     "champion_log": {
+      "items": {
+       "$ref": "#/components/schemas/ChampionDecision"
+      },
+      "type": "array",
+      "title": "Champion Log"
+     }
+    },
+    "type": "object",
+    "required": [
+     "generated_utc",
+     "status",
+     "features",
+     "series",
+     "champion_log"
+    ],
+    "title": "Drift"
+   },
+   "DriftFeature": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "psi": {
+      "type": "number",
+      "title": "Psi"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "psi",
+     "status"
+    ],
+    "title": "DriftFeature"
+   },
+   "DriftPoint": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "mae14": {
+      "type": "number",
+      "title": "Mae14"
+     },
+     "coverage30": {
+      "type": "number",
+      "title": "Coverage30"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "mae14",
+     "coverage30"
+    ],
+    "title": "DriftPoint"
+   },
+   "Extra": {
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     },
+     "period": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Period"
+     },
+     "n_days": {
+      "type": "integer",
+      "title": "N Days"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ResultRow"
+      },
+      "type": "array",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "label",
+     "run_id",
+     "period",
+     "n_days",
+     "rows"
+    ],
+    "title": "Extra",
+    "description": "Models run after the final test: shown beside it, never part of it."
+   },
+   "Failure": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "text",
+     "run_id"
+    ],
+    "title": "Failure"
+   },
+   "GameStart": {
+    "properties": {
+     "game_id": {
+      "type": "string",
+      "title": "Game Id"
+     },
+     "hours": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Hours",
+      "description": "Time-of-day labels only: a date would give the day away"
+     },
+     "labels_uk": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Labels Uk"
+     },
+     "hint": {
+      "$ref": "#/components/schemas/Hint"
+     },
+     "battery": {
+      "$ref": "#/components/schemas/BatteryConfig"
+     }
+    },
+    "type": "object",
+    "required": [
+     "game_id",
+     "hours",
+     "labels_uk",
+     "hint",
+     "battery"
+    ],
+    "title": "GameStart"
+   },
+   "GameStartRequest": {
+    "properties": {
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     }
+    },
+    "type": "object",
+    "title": "GameStartRequest"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded"
+      ],
+      "title": "Status"
+     },
+     "models": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "lgbm",
+        "keras",
+        "chronos",
+        "chronos_cov",
+        "blend",
+        "naive_d1",
+        "naive_d7",
+        "naive_mix"
+       ]
+      },
+      "type": "array",
+      "title": "Models"
+     },
+     "data_through": {
+      "type": "string",
+      "title": "Data Through"
+     },
+     "missing": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missing"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "models",
+     "data_through",
+     "missing"
+    ],
+    "title": "Health"
+   },
+   "Hint": {
+    "properties": {
+     "yesterday": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Yesterday"
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/Quantiles"
+     },
+     "weekday": {
+      "type": "string",
+      "title": "Weekday"
+     },
+     "month": {
+      "type": "string",
+      "title": "Month"
+     },
+     "wind_ms": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Wind Ms"
+     },
+     "solar_mw": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Solar Mw"
+     }
+    },
+    "type": "object",
+    "required": [
+     "yesterday",
+     "forecast",
+     "weekday",
+     "month",
+     "wind_ms",
+     "solar_mw"
+    ],
+    "title": "Hint"
+   },
+   "Live": {
+    "properties": {
+     "next_gate_utc": {
+      "type": "string",
+      "title": "Next Gate Utc"
+     },
+     "next_delivery_day": {
+      "type": "string",
+      "title": "Next Delivery Day"
+     },
+     "now_utc": {
+      "type": "string",
+      "title": "Now Utc"
+     },
+     "records": {
+      "items": {
+       "$ref": "#/components/schemas/LiveRecord"
+      },
+      "type": "array",
+      "title": "Records"
+     },
+     "missed": {
+      "items": {
+       "$ref": "#/components/schemas/Missed"
+      },
+      "type": "array",
+      "title": "Missed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "next_gate_utc",
+     "next_delivery_day",
+     "now_utc",
+     "records",
+     "missed"
+    ],
+    "title": "Live"
+   },
+   "LiveRecord": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "created_utc": {
+      "type": "string",
+      "title": "Created Utc"
+     },
+     "gate_utc": {
+      "type": "string",
+      "title": "Gate Utc"
+     },
+     "seconds_before_gate": {
+      "type": "integer",
+      "title": "Seconds Before Gate"
+     },
+     "lead_class": {
+      "type": "string",
+      "enum": [
+       "standard",
+       "early"
+      ],
+      "title": "Lead Class"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "chain_ok": {
+      "type": "boolean",
+      "title": "Chain Ok"
+     },
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/Quantiles"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Score"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "created_utc",
+     "gate_utc",
+     "seconds_before_gate",
+     "lead_class",
+     "sha256",
+     "chain_ok",
+     "model",
+     "forecast",
+     "score"
+    ],
+    "title": "LiveRecord"
+   },
+   "Meta": {
+    "properties": {
+     "market": {
+      "type": "string",
+      "const": "GB N2EX day-ahead",
+      "title": "Market",
+      "default": "GB N2EX day-ahead"
+     },
+     "currency": {
+      "type": "string",
+      "const": "GBP",
+      "title": "Currency",
+      "default": "GBP"
+     },
+     "unit": {
+      "type": "string",
+      "const": "GBP/MWh",
+      "title": "Unit",
+      "default": "GBP/MWh"
+     },
+     "champion": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Champion"
+     },
+     "splits": {
+      "$ref": "#/components/schemas/Splits"
+     },
+     "battery": {
+      "$ref": "#/components/schemas/BatteryConfig"
+     },
+     "attributions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Attributions"
+     },
+     "simulated_money": {
+      "type": "boolean",
+      "const": true,
+      "title": "Simulated Money",
+      "default": true
+     },
+     "price_min": {
+      "type": "number",
+      "title": "Price Min"
+     },
+     "price_max": {
+      "type": "number",
+      "title": "Price Max"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion",
+     "splits",
+     "battery",
+     "attributions",
+     "price_min",
+     "price_max"
+    ],
+    "title": "Meta"
+   },
+   "Missed": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "reason"
+    ],
+    "title": "Missed"
+   },
+   "Monthly": {
+    "properties": {
+     "month": {
+      "type": "string",
+      "title": "Month"
+     },
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     },
+     "mae": {
+      "type": "number",
+      "title": "Mae"
+     },
+     "coverage80_raw": {
+      "type": "number",
+      "title": "Coverage80 Raw"
+     },
+     "coverage80_cal": {
+      "type": "number",
+      "title": "Coverage80 Cal"
+     }
+    },
+    "type": "object",
+    "required": [
+     "month",
+     "model",
+     "mae",
+     "coverage80_raw",
+     "coverage80_cal"
+    ],
+    "title": "Monthly"
+   },
+   "PlanRequest": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "model"
+    ],
+    "title": "PlanRequest"
+   },
+   "PlayRequest": {
+    "properties": {
+     "actions": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "buy",
+        "sell",
+        "hold"
+       ]
+      },
+      "type": "array",
+      "title": "Actions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "actions"
+    ],
+    "title": "PlayRequest"
+   },
+   "PlayResult": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "actual": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Actual"
+     },
+     "you": {
+      "$ref": "#/components/schemas/YourPlan"
+     },
+     "ai": {
+      "$ref": "#/components/schemas/BatteryPlan"
+     },
+     "baseline": {
+      "$ref": "#/components/schemas/BatteryPlan"
+     },
+     "perfect": {
+      "$ref": "#/components/schemas/BatteryPlan"
+     },
+     "cumulative": {
+      "$ref": "#/components/schemas/Cumulative"
+     },
+     "best_hour": {
+      "type": "integer",
+      "title": "Best Hour"
+     },
+     "worst_hour": {
+      "type": "integer",
+      "title": "Worst Hour"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "actual",
+     "you",
+     "ai",
+     "baseline",
+     "perfect",
+     "cumulative",
+     "best_hour",
+     "worst_hour"
+    ],
+    "title": "PlayResult"
+   },
+   "Quantiles": {
+    "properties": {
+     "q05": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q05"
+     },
+     "q10": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q10"
+     },
+     "q25": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q25"
+     },
+     "q50": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q50"
+     },
+     "q75": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q75"
+     },
+     "q90": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q90"
+     },
+     "q95": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Q95"
+     }
+    },
+    "type": "object",
+    "required": [
+     "q05",
+     "q10",
+     "q25",
+     "q50",
+     "q75",
+     "q90",
+     "q95"
+    ],
+    "title": "Quantiles"
+   },
+   "Recent": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     },
+     "window": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Window"
+     },
+     "all": {
+      "$ref": "#/components/schemas/RecentScores"
+     },
+     "by_month": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/RecentScores"
+      },
+      "type": "object",
+      "title": "By Month"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     },
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "window",
+     "all",
+     "by_month",
+     "method",
+     "run_id"
+    ],
+    "title": "Recent",
+    "description": "The latest settled days of the test period, model against the naive forecasts."
+   },
+   "RecentScores": {
+    "properties": {
+     "days": {
+      "type": "integer",
+      "title": "Days"
+     },
+     "price_mean": {
+      "type": "number",
+      "title": "Price Mean"
+     },
+     "bias_lgbm": {
+      "type": "number",
+      "title": "Bias Lgbm"
+     },
+     "mae_lgbm": {
+      "type": "number",
+      "title": "Mae Lgbm"
+     },
+     "mae_naive_d1": {
+      "type": "number",
+      "title": "Mae Naive D1"
+     },
+     "mae_naive_d7": {
+      "type": "number",
+      "title": "Mae Naive D7"
+     },
+     "mae_naive_mix": {
+      "type": "number",
+      "title": "Mae Naive Mix"
+     },
+     "mae_model": {
+      "type": "number",
+      "title": "Mae Model"
+     }
+    },
+    "type": "object",
+    "required": [
+     "days",
+     "price_mean",
+     "bias_lgbm",
+     "mae_lgbm",
+     "mae_naive_d1",
+     "mae_naive_d7",
+     "mae_naive_mix",
+     "mae_model"
+    ],
+    "title": "RecentScores"
+   },
+   "ResultRow": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "enum": [
+       "lgbm",
+       "keras",
+       "chronos",
+       "chronos_cov",
+       "blend",
+       "naive_d1",
+       "naive_d7",
+       "naive_mix"
+      ],
+      "title": "Model"
+     },
+     "mae": {
+      "type": "number",
+      "title": "Mae"
+     },
+     "rmse": {
+      "type": "number",
+      "title": "Rmse"
+     },
+     "rmae": {
+      "type": "number",
+      "title": "Rmae"
+     },
+     "pinball": {
+      "type": "number",
+      "title": "Pinball"
+     },
+     "coverage50": {
+      "type": "number",
+      "title": "Coverage50"
+     },
+     "coverage80": {
+      "type": "number",
+      "title": "Coverage80"
+     },
+     "coverage90": {
+      "type": "number",
+      "title": "Coverage90"
+     },
+     "width80": {
+      "type": "number",
+      "title": "Width80"
+     },
+     "winkler80": {
+      "type": "number",
+      "title": "Winkler80"
+     },
+     "mae_ci": {
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Mae Ci"
+     },
+     "dm_p": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dm P"
+     },
+     "battery_gbp_per_day": {
+      "type": "number",
+      "title": "Battery Gbp Per Day"
+     },
+     "capture": {
+      "type": "number",
+      "title": "Capture"
+     },
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model",
+     "mae",
+     "rmse",
+     "rmae",
+     "pinball",
+     "coverage50",
+     "coverage80",
+     "coverage90",
+     "width80",
+     "winkler80",
+     "mae_ci",
+     "dm_p",
+     "battery_gbp_per_day",
+     "capture",
+     "run_id"
+    ],
+    "title": "ResultRow"
+   },
+   "Results": {
+    "properties": {
+     "period": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Period"
+     },
+     "n_days": {
+      "type": "integer",
+      "title": "N Days"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ResultRow"
+      },
+      "type": "array",
+      "title": "Rows"
+     },
+     "monthly": {
+      "items": {
+       "$ref": "#/components/schemas/Monthly"
+      },
+      "type": "array",
+      "title": "Monthly"
+     },
+     "by_hour": {
+      "items": {
+       "$ref": "#/components/schemas/ByHour"
+      },
+      "type": "array",
+      "title": "By Hour"
+     },
+     "failures": {
+      "items": {
+       "$ref": "#/components/schemas/Failure"
+      },
+      "type": "array",
+      "title": "Failures"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes",
+      "default": []
+     },
+     "extra": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Extra"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "period",
+     "n_days",
+     "rows",
+     "monthly",
+     "by_hour",
+     "failures"
+    ],
+    "title": "Results"
+   },
+   "Score": {
+    "properties": {
+     "mae": {
+      "type": "number",
+      "title": "Mae"
+     },
+     "baseline_mae": {
+      "type": "number",
+      "title": "Baseline Mae"
+     },
+     "coverage80": {
+      "type": "number",
+      "title": "Coverage80"
+     },
+     "scored_utc": {
+      "type": "string",
+      "title": "Scored Utc"
+     }
+    },
+    "type": "object",
+    "required": [
+     "mae",
+     "baseline_mae",
+     "coverage80",
+     "scored_utc"
+    ],
+    "title": "Score"
+   },
+   "Splits": {
+    "properties": {
+     "train": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Train"
+     },
+     "validation": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Validation"
+     },
+     "test": {
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Test"
+     }
+    },
+    "type": "object",
+    "required": [
+     "train",
+     "validation",
+     "test"
+    ],
+    "title": "Splits"
+   },
+   "Terrain": {
+    "properties": {
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/TerrainDay"
+      },
+      "type": "array",
+      "title": "Days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "days"
+    ],
+    "title": "Terrain"
+   },
+   "TerrainDay": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "title": "Day"
+     },
+     "hours": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Hours"
+     },
+     "labels_uk": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Labels Uk"
+     },
+     "actual": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Actual"
+     },
+     "forecast": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Quantiles"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "lgbm",
+         "keras",
+         "chronos",
+         "chronos_cov",
+         "blend",
+         "naive_d1",
+         "naive_d7",
+         "naive_mix"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "split": {
+      "type": "string",
+      "enum": [
+       "train",
+       "validation",
+       "test",
+       "live"
+      ],
+      "title": "Split"
+     },
+     "wind_ms": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Wind Ms"
+     },
+     "solar_mw": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Solar Mw"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "hours",
+     "labels_uk",
+     "actual",
+     "forecast",
+     "model",
+     "split",
+     "wind_ms",
+     "solar_mw"
+    ],
+    "title": "TerrainDay"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "YourPlan": {
+    "properties": {
+     "charge_mw": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Charge Mw"
+     },
+     "discharge_mw": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Discharge Mw"
+     },
+     "soc_mwh": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Soc Mwh"
+     },
+     "profit_gbp": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profit Gbp"
+     },
+     "expected_profit_gbp": {
+      "type": "number",
+      "title": "Expected Profit Gbp"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "charge_mw",
+     "discharge_mw",
+     "soc_mwh",
+     "profit_gbp",
+     "expected_profit_gbp",
+     "notes"
+    ],
+    "title": "YourPlan"
+   }
+  }
+ }
+}

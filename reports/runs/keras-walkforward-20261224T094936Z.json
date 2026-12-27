@@ -1,0 +1,26 @@
+{
+ "run_id": "keras-walkforward-20261224T094936Z",
+ "command": "python scripts/train_keras.py walk",
+ "config": {
+  "epochs": 11,
+  "params": {
+   "dense": 128,
+   "dropout": 0.1,
+   "learning_rate": 0.003,
+   "units": 64
+  },
+  "run_id": "keras-validate-20261224T094135Z",
+  "seeds": [
+   20261224,
+   20261225,
+   20261226
+  ]
+ },
+ "seed": 20261224,
+ "git_commit": "16d41b3f1170d03c46921ec8d609b297a2095996",
+ "time_utc": "2026-12-24T09:49:36.693843+00:00",
+ "output": "reports\\runs\\keras-walkforward-20261224T094936Z.json",
+ "results": {
+  "output": "data\\backtest\\raw_keras.parquet"
+ }
+}

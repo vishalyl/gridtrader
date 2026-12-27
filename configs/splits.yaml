@@ -1,0 +1,6 @@
+# Delivery days (CET/CEST calendar days). Fixed before any model saw the data.
+# The test covers one summer, one autumn and one early winter, and no spring.
+train: ["2024-11-14", "2026-02-28"]
+validation: ["2026-03-01", "2026-06-30"]
+test: ["2026-07-01", "2026-12-23"]
+live_from: "2026-12-25"

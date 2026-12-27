@@ -1,0 +1,66 @@
+{
+ "model": "blend",
+ "window": [
+  "2026-10-26",
+  "2026-12-23"
+ ],
+ "all": {
+  "days": 59,
+  "price_mean": 189.0360565185547,
+  "bias_lgbm": 0.675221222888205,
+  "mae_lgbm": 27.985121071952577,
+  "mae_naive_d1": 28.2747034922158,
+  "mae_naive_d7": 48.129350135892125,
+  "mae_naive_mix": 36.59483044329336,
+  "mae_model": 25.411377621155882
+ },
+ "by_month": {
+  "2026-10": {
+   "days": 6,
+   "price_mean": 171.1831817626953,
+   "bias_lgbm": -49.06977572744267,
+   "mae_lgbm": 53.48201756301418,
+   "mae_naive_d1": 44.22513869404793,
+   "mae_naive_d7": 72.88638950718774,
+   "mae_naive_mix": 68.28986137443118,
+   "mae_model": 45.65547590760687
+  },
+  "2026-11": {
+   "days": 30,
+   "price_mean": 200.07643127441406,
+   "bias_lgbm": 11.219507035849611,
+   "mae_lgbm": 22.17229252553287,
+   "mae_naive_d1": 21.18573655022515,
+   "mae_naive_d7": 38.7248608648777,
+   "mae_naive_mix": 29.400069457292556,
+   "mae_model": 20.125573938968515
+  },
+  "2026-12": {
+   "days": 23,
+   "price_mean": 179.29283142089844,
+   "bias_lgbm": -0.10123932871427493,
+   "mae_lgbm": 28.91570704787525,
+   "mae_naive_d1": 33.36019901607347,
+   "mae_naive_d7": 53.93771717513817,
+   "mae_naive_mix": 37.711032356041066,
+   "mae_model": 27.024835044934793
+  }
+ },
+ "training": {
+  "2026-10": {
+   "first_day_served": "2026-10-26",
+   "trained_to": "2026-09-29"
+  },
+  "2026-11": {
+   "first_day_served": "2026-11-01",
+   "trained_to": "2026-10-30"
+  },
+  "2026-12": {
+   "first_day_served": "2026-12-01",
+   "trained_to": "2026-11-29"
+  }
+ },
+ "any_day_inside_its_training_data": false,
+ "method": "monthly expanding-window refit, hyperparameters frozen",
+ "run_id": "diagnose-recent-20261224T101939Z"
+}

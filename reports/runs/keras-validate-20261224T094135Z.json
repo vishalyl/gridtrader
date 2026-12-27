@@ -1,0 +1,110 @@
+{
+ "run_id": "keras-validate-20261224T094135Z",
+ "command": "python scripts/train_keras.py validate",
+ "config": {
+  "target": "mean7",
+  "history_hours": 168,
+  "batch_size": 32,
+  "seeds": [
+   20261224,
+   20261225,
+   20261226
+  ],
+  "trials": [
+   {
+    "units": 64,
+    "dense": 128,
+    "dropout": 0.1,
+    "learning_rate": 0.003
+   },
+   {
+    "units": 32,
+    "dense": 64,
+    "dropout": 0.1,
+    "learning_rate": 0.003
+   },
+   {
+    "units": 64,
+    "dense": 128,
+    "dropout": 0.3,
+    "learning_rate": 0.003
+   },
+   {
+    "units": 64,
+    "dense": 64,
+    "dropout": 0.2,
+    "learning_rate": 0.001
+   }
+  ],
+  "max_epochs": 150,
+  "patience": 15
+ },
+ "seed": 20261224,
+ "git_commit": "86ddc6342b9fa459e528e06a5d6322d5228e748d+dirty",
+ "time_utc": "2026-12-24T09:41:35.992818+00:00",
+ "output": "reports\\runs\\keras-validate-20261224T094135Z.json",
+ "results": {
+  "trials": [
+   {
+    "params": {
+     "units": 64,
+     "dense": 128,
+     "dropout": 0.1,
+     "learning_rate": 0.003
+    },
+    "epochs": 11,
+    "seconds": 57.92199999999866,
+    "pinball": 3.7270971735971195,
+    "mae": 11.746159096590494
+   },
+   {
+    "params": {
+     "units": 32,
+     "dense": 64,
+     "dropout": 0.1,
+     "learning_rate": 0.003
+    },
+    "epochs": 11,
+    "seconds": 14.859000000004016,
+    "pinball": 4.272466373165865,
+    "mae": 13.352707475588632
+   },
+   {
+    "params": {
+     "units": 64,
+     "dense": 128,
+     "dropout": 0.3,
+     "learning_rate": 0.003
+    },
+    "epochs": 8,
+    "seconds": 12.68800000000192,
+    "pinball": 3.7342944859321006,
+    "mae": 11.790179751134408
+   },
+   {
+    "params": {
+     "units": 64,
+     "dense": 64,
+     "dropout": 0.2,
+     "learning_rate": 0.001
+    },
+    "epochs": 28,
+    "seconds": 25.093999999997322,
+    "pinball": 3.8576458508966787,
+    "mae": 11.995315191344567
+   }
+  ],
+  "best": {
+   "params": {
+    "units": 64,
+    "dense": 128,
+    "dropout": 0.1,
+    "learning_rate": 0.003
+   },
+   "epochs": 11,
+   "seconds": 57.92199999999866,
+   "pinball": 3.7270971735971195,
+   "mae": 11.746159096590494
+  }
+ }
+}

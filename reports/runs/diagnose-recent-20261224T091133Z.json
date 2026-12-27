@@ -1,0 +1,71 @@
+{
+ "run_id": "diagnose-recent-20261224T091133Z",
+ "command": "python scripts/diagnose_recent.py",
+ "config": {
+  "days": 59
+ },
+ "seed": 0,
+ "git_commit": "fc7a2929d02a6dd4089dfdaa7e32912aacc7bebe+dirty",
+ "time_utc": "2026-12-24T09:11:33.828690+00:00",
+ "output": "reports\\runs\\diagnose-recent-20261224T091133Z.json",
+ "results": {
+  "window": [
+   "2026-10-26",
+   "2026-12-23"
+  ],
+  "all": {
+   "days": 59,
+   "price_mean": 189.0360565185547,
+   "bias_lgbm": 1.2712923403889427,
+   "mae_lgbm": 27.146684593497937,
+   "mae_naive_d1": 28.2747034922158,
+   "mae_naive_d7": 48.129350135892125,
+   "mae_naive_mix": 36.59483044329336
+  },
+  "by_month": {
+   "2026-10": {
+    "days": 6,
+    "price_mean": 171.1831817626953,
+    "bias_lgbm": -46.72385520551169,
+    "mae_lgbm": 49.69047823202666,
+    "mae_naive_d1": 44.22513869404793,
+    "mae_naive_d7": 72.88638950718774,
+    "mae_naive_mix": 68.28986137443118
+   },
+   "2026-11": {
+    "days": 30,
+    "price_mean": 200.07643127441406,
+    "bias_lgbm": 12.475366495656138,
+    "mae_lgbm": 22.807234688522243,
+    "mae_naive_d1": 21.18573655022515,
+    "mae_naive_d7": 38.7248608648777,
+    "mae_naive_mix": 29.400069457292556
+   },
+   "2026-12": {
+    "days": 23,
+    "price_mean": 179.29283142089844,
+    "bias_lgbm": -0.8222441545072333,
+    "mae_lgbm": 26.92584699863266,
+    "mae_naive_d1": 33.36019901607347,
+    "mae_naive_d7": 53.93771717513817,
+    "mae_naive_mix": 37.711032356041066
+   }
+  },
+  "training": {
+   "2026-10": {
+    "first_day_served": "2026-10-26",
+    "trained_to": "2026-09-29"
+   },
+   "2026-11": {
+    "first_day_served": "2026-11-01",
+    "trained_to": "2026-10-30"
+   },
+   "2026-12": {
+    "first_day_served": "2026-12-01",
+    "trained_to": "2026-11-29"
+   }
+  },
+  "any_day_inside_its_training_data": false,
+  "method": "monthly expanding-window refit, hyperparameters frozen"
+ }
+}

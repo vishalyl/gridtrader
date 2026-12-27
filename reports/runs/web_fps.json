@@ -1,0 +1,37 @@
+{
+  "run": "web_fps",
+  "command": "node fps.mjs http://127.0.0.1:8102/ reports/runs/web_fps.json",
+  "git_commit": "64a709e",
+  "time": "2026-12-26T07:32:24.961Z",
+  "url": "http://127.0.0.1:8102/",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "window": "headed Chromium, vsync on",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "parts": {
+    "opening_demo": {
+      "frames": 887,
+      "average_fps": 142.9,
+      "slowest_1pct_fps": 80.4
+    },
+    "day_scrub": {
+      "frames": 814,
+      "average_fps": 142.6,
+      "slowest_1pct_fps": 71.4
+    },
+    "orbit_with_fog": {
+      "frames": 857,
+      "average_fps": 143.8,
+      "slowest_1pct_fps": 126.2
+    },
+    "game": {
+      "frames": 1159,
+      "average_fps": 143.9,
+      "slowest_1pct_fps": 128.8
+    }
+  },
+  "console_errors": 0,
+  "output": "reports/runs/web_fps.json"
+}

@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: gridtrader-forecast, namespace: gridtrader}
+spec:
+  schedule: "0 9 * * *"
+  timeZone: "Europe/London"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+          containers:
+            - name: forecast
+              image: gridtrader:0.1.0
+              command: ["python", "-m", "gridtrader.live", "forecast", "--day", "auto"]
+              envFrom: [{configMapRef: {name: gridtrader-env}}]
+              volumeMounts:
+                - {name: data, mountPath: /data, subPath: data}
+                - {name: data, mountPath: /app/live, subPath: live}
+              resources:
+                requests: {cpu: 500m, memory: 1Gi}
+                limits: {cpu: "2", memory: 3Gi}
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: gridtrader-data}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: gridtrader-score, namespace: gridtrader}
+spec:
+  schedule: "15 12 * * *"
+  timeZone: "Europe/London"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+          containers:
+            - name: score
+              image: gridtrader:0.1.0
+              command: ["python", "-m", "gridtrader.live", "score"]
+              envFrom: [{configMapRef: {name: gridtrader-env}}]
+              volumeMounts:
+                - {name: data, mountPath: /data, subPath: data}
+                - {name: data, mountPath: /app/live, subPath: live}
+              resources:
+                requests: {cpu: 500m, memory: 1Gi}
+                limits: {cpu: "2", memory: 3Gi}
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: gridtrader-data}

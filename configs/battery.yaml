@@ -1,0 +1,6 @@
+# Illustrative assumptions for a simulated battery. No real money.
+power_mw: 1.0
+energy_mwh: 2.0
+efficiency: 0.88          # round trip; square root applied each way
+max_cycles: 1.5           # full cycles a day
+wear_gbp_per_mwh: 5.0     # per MWh discharged

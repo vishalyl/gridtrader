@@ -1,0 +1,6 @@
+{
+ "error": {
+  "code": "conflict",
+  "message": "this game was already played"
+ }
+}

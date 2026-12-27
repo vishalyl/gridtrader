@@ -1,0 +1,34 @@
+{
+ "market": "GB N2EX day-ahead",
+ "currency": "GBP",
+ "unit": "GBP/MWh",
+ "champion": "blend",
+ "splits": {
+  "train": [
+   "2024-11-14",
+   "2026-02-28"
+  ],
+  "validation": [
+   "2026-03-01",
+   "2026-06-30"
+  ],
+  "test": [
+   "2026-07-01",
+   "2026-12-23"
+  ]
+ },
+ "battery": {
+  "power_mw": 1.0,
+  "energy_mwh": 2.0,
+  "efficiency": 0.88,
+  "max_cycles": 1.5,
+  "wear_gbp_per_mwh": 5.0
+ },
+ "attributions": [
+  "Supported by National Energy SO Open Data",
+  "Weather data by Open-Meteo.com (CC BY 4.0)"
+ ],
+ "simulated_money": true,
+ "price_min": -42.04999923706055,
+ "price_max": 979.989990234375
+}

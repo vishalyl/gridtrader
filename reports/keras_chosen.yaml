@@ -1,0 +1,7 @@
+epochs: 11
+params:
+  dense: 128
+  dropout: 0.1
+  learning_rate: 0.003
+  units: 64
+run_id: keras-validate-20261224T094135Z

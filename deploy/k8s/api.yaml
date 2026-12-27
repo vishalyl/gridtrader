@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: gridtrader-api, namespace: gridtrader}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: gridtrader-api}}
+  template:
+    metadata: {labels: {app: gridtrader-api}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
+      containers:
+        - name: api
+          image: gridtrader:0.1.0
+          ports: [{containerPort: 8102}]
+          envFrom: [{configMapRef: {name: gridtrader-env}}]
+          volumeMounts:
+            - {name: data, mountPath: /data, subPath: data}
+            - {name: data, mountPath: /app/live, subPath: live}
+          readinessProbe: {httpGet: {path: /api/health, port: 8102}, initialDelaySeconds: 20}
+          livenessProbe: {httpGet: {path: /api/health, port: 8102}, initialDelaySeconds: 60}
+          resources:
+            requests: {cpu: 100m, memory: 300Mi}
+            limits: {cpu: "1", memory: 1Gi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: gridtrader-data}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: gridtrader-api, namespace: gridtrader}
+spec:
+  selector: {app: gridtrader-api}
+  ports: [{port: 8102, targetPort: 8102}]

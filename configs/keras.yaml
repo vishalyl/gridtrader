@@ -1,0 +1,13 @@
+# GRU over the last 168 hourly prices plus the features of each delivery hour.
+target: mean7          # the network predicts the price minus this reference
+history_hours: 168
+batch_size: 32
+seeds: [20261224, 20261225, 20261226]
+# Settings tried on validation (the best is written to reports/keras_chosen.yaml).
+trials:
+  - {units: 64, dense: 128, dropout: 0.1, learning_rate: 0.003}
+  - {units: 32, dense: 64, dropout: 0.1, learning_rate: 0.003}
+  - {units: 64, dense: 128, dropout: 0.3, learning_rate: 0.003}
+  - {units: 64, dense: 64, dropout: 0.2, learning_rate: 0.001}
+max_epochs: 150
+patience: 15

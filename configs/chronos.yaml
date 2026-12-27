@@ -1,0 +1,6 @@
+model: amazon/chronos-3-small     # Apache 2.0, safetensors, no trust_remote_code
+fallback: amazon/chronos-3-mini
+context_hours: 2048
+batch_size: 16          # series per pass; no effect on results with cross_learning off
+horizon_hours: 25
+covariates: [wp_offshore, wp_onshore, emb_wind, emb_solar, demand_hour, temp]
